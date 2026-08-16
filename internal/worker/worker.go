@@ -1,8 +1,6 @@
 package worker
 
 import (
-	"errors"
-
 	"emr/internal/model"
 	"emr/internal/store"
 )
@@ -15,7 +13,7 @@ func (w *Worker) Run() int {
 	invalid := 0
 	for _, p := range w.store.AllPatients() {
 		err := model.Validate(p)
-		if errors.Is(err, model.ErrInvalidAge) || errors.Is(err, model.ErrMissingName) {
+		if err != nil && (err.Error() == "invalid age" || err.Error() == "missing name") {
 			invalid++
 		}
 	}

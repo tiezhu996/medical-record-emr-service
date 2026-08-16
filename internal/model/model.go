@@ -15,10 +15,10 @@ type Patient struct {
 
 func Validate(p Patient) error {
 	if p.Name == "" {
-		return ErrMissingName
+		return fmt.Errorf("name is empty")
 	}
 	if p.Age < 0 || p.Age > 150 {
-		return ErrInvalidAge
+		return fmt.Errorf("age out of range")
 	}
 	return nil
 }
