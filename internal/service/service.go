@@ -12,9 +12,6 @@ type Service struct{ store *store.Store }
 func New(s *store.Store) *Service { return &Service{store: s} }
 
 func (s *Service) Admit(p model.Patient) error {
-	if err := model.Validate(p); err != nil {
-		return fmt.Errorf("admit %s: %w", p.ID, err)
-	}
 	if err := s.store.Save(p); err != nil {
 		return fmt.Errorf("admit %s: %w", p.ID, err)
 	}

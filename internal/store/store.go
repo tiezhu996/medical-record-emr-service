@@ -32,7 +32,7 @@ func (s *Store) Get(id string) (model.Patient, error) {
 	defer s.mu.Unlock()
 	p, ok := s.patients[id]
 	if !ok {
-		return model.Patient{}, ErrNotFound
+		return model.Patient{}, nil
 	}
 	return p, nil
 }
